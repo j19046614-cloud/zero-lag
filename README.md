@@ -14,6 +14,18 @@ Color = pendiente de la línea (sube = verde, baja = rojo). Zero-Lag es la ZLEMA
 y "T3 Velocity" es la pendiente de la T3 de Tillson. Existen otras versiones en TradingView:
 compara algunas señales con tu gráfico.
 
+## Cierre y aprendizaje
+- Cada señal se sigue como operación **virtual** y se cierra al tocar el stop o el objetivo
+  (`TP1_R`, 2R). El bot avisa del cierre y del acumulado. No toca tu cuenta de BingX:
+  tus órdenes reales las pones y cierras tú.
+- Se revisa al cierre de cada vela, así que el aviso puede llegar con minutos de retraso.
+- Aprendizaje: si una moneda, en una dirección, acumula resultado negativo en sus últimas
+  10 operaciones (mínimo 5), deja de avisar. La sigue en silencio y la reactiva si mejora.
+  Ajustes: `LEARN_WINDOW`, `LEARN_MIN_TRADES`. Es un filtro estadístico, no una IA,
+  y no garantiza mejores resultados.
+- **En Railway añade un Volume** en `/data` y `STATE_FILE=/data/state.json`;
+  sin él, el historial se borra en cada despliegue.
+
 ## 1. Telegram
 1. Habla con **@BotFather**, usa `/newbot` y copia el token.
 2. Escribe un mensaje a tu bot (o añádelo como administrador a tu canal).
@@ -38,7 +50,7 @@ Nunca subas `.env`.
 2. En **Variables** añade `TELEGRAM_BOT_TOKEN` y `TELEGRAM_CHAT_ID`
    (las demás son opcionales, ver `.env.example`).
 3. Deploy. Recibirás el mensaje "Bot iniciado". No necesita dominio ni puerto.
-4. Opcional, para no repetir señales tras reiniciar: añade un Volume en `/data`
+4. Necesario para conservar el historial: añade un Volume en `/data`
    y la variable `STATE_FILE=/data/state.json`.
 
 Si BingX falla por bloqueo de región, cambia la región del servicio en Railway.

@@ -12,8 +12,8 @@ def format_signal(s, tf, volume=0):
     return (f"{icon}\n{s.symbol} · {tf}\n\n"
             f"Entrada: {p(s.entry)}\n"
             f"Stop Loss: {p(s.sl)} ({s.risk_pct:.2f}%)\n"
-            f"TP1: {p(s.tp1)}\n"
-            f"TP2: {p(s.tp2)}\n\n"
+            f"Objetivo (cierre): {p(s.tp1)}\n"
+            f"Referencia 3R: {p(s.tp2)}\n\n"
             f"Volumen 24h: {volume / 1e6:.2f} M USDT\n"
             f"Zero-Lag MA + T3 Velocity alineados. No es consejo financiero.")
 

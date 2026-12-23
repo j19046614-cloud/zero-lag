@@ -41,3 +41,5 @@ class Config:
     max_signals: int = _env("MAX_SIGNALS_PER_SCAN", "20", int)
     requests_per_second: float = _env("REQUESTS_PER_SECOND", "5", float)
     state_file: str = _env("STATE_FILE", "state.json", str)
+    learn_window: int = _env("LEARN_WINDOW", "10", int)
+    learn_min_trades: int = _env("LEARN_MIN_TRADES", "5", int)

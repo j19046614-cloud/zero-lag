@@ -4,6 +4,7 @@ import time
 
 from backtest import simulate
 import telegram
+import tracker
 from config import Config
 from strategy import Signal, find_signals
 from main import scan
@@ -58,8 +59,24 @@ def test_scan_sends_once(tmp_path, monkeypatch):
         def volumes(self): return {"X-USDT": 1e6}
         def klines(self, *_): return candles
 
-    sent, state = [], {}
+    sent, state = [], {"open": {}, "closed": []}
     monkeypatch.setattr(telegram, "send", lambda *a: sent.append(a) or True)
     scan(cfg, Api(), state)
     scan(cfg, Api(), state)
     assert len(sent) == 1
+
+
+def test_close_and_learn():
+    state = {"open": {}, "closed": []}
+    stop = [{"time": 1, "high": 101, "low": 89, "close": 90}]
+    for _ in range(5):
+        tracker.open_trade(state, Signal("X", "LONG", 0, 100, 90, 120, 130), 2, True)
+        assert tracker.check_close(state, "X", stop)["r"] < -1
+    assert not state["open"]
+    assert tracker.is_blocked(state, "X", "LONG", 10, 5)
+    assert not tracker.is_blocked(state, "X", "SHORT", 10, 5)
+    win = [{"time": 1, "high": 121, "low": 99, "close": 120}]
+    for _ in range(5):
+        tracker.open_trade(state, Signal("X", "LONG", 0, 100, 90, 120, 130), 2, False)
+        tracker.check_close(state, "X", win)
+    assert not tracker.is_blocked(state, "X", "LONG", 10, 5)
