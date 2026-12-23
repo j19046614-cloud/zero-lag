@@ -6,9 +6,9 @@
 """
 import argparse
 
-from bot.bingx import BingX
-from bot.config import Config
-from bot.strategy import find_signals
+from bingx import BingX
+from config import Config
+from strategy import find_signals
 
 FEE = 0.0005  # comisión estimada por lado (0,05 %)
 

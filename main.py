@@ -5,10 +5,10 @@ import os
 import sys
 import time
 
-from bot import telegram
-from bot.bingx import BingX, interval_ms
-from bot.config import Config
-from bot.strategy import find_signals
+import telegram
+from bingx import BingX, interval_ms
+from config import Config
+from strategy import find_signals
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s",
                     stream=sys.stdout)

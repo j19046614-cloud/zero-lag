@@ -1,7 +1,7 @@
 """Regla: Zero-Lag MA cambia de color y T3 Velocity ya está en ese color."""
 from dataclasses import dataclass
 
-from .indicators import atr, direction, t3, zlema
+from indicators import atr, direction, t3, zlema
 
 
 @dataclass
